@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Media Influence Research: Foreign Disinformation Targeting German Democracy</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Roboto', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            margin: 0;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.95);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            border-radius: 10px;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .header h1 {
+            color: #2c3e50;
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        
+        .header p {
+            color: #666;
+            font-size: 1.1rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .language-toggle {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: rgba(255, 255, 255, 0.9);
+            border: none;
+            border-radius: 50%;
+            padding: 10px 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            z-index: 1000;
+        }
+        
+        .language-toggle:hover {
+            background: rgba(255, 255, 255, 1);
+            transform: scale(1.1);
+        }
+        
+        .language-toggle button {
+            background: #2c3e50;
+            color: white;
+            border: none;
+            padding: 8px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+        
+        .content-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .card {
+            background: white;
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.15);
+        }
+        
+        .card h3 {
+            color: #2c3e50;
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .card h3 i {
+            font-size: 1.2rem;
+            margin-right: 8px;
+        }
+        
+        .card p {
+            color: #555;
+            font-size: 0.95rem;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+        
+        .stat-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 10px;
+        }
+        
+        .stat-item {
+            background: rgba(44, 62, 80, 0.1);
+            padding: 15px;
+            border-radius: 6px;
+            text-align: center;
+        }
+        
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #2c3e50;
+            display: block;
+            margin-bottom: 5px;
+        }
+        
+        .stat-label {
+            font-size: 0.9rem;
+            color: #666;
+        }
+        
+        .evidence-list {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .evidence-list li {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 12px;
+            margin-bottom: 8px;
+            border-left: 4px solid #2c3e50;
+            border-radius: 4px;
+        }
+        
+        .evidence-list li:last-child {
+            border-left: 4px solid #2c3e50;
+            border-radius: 0 0 4px 4px 4px;
+        }
+        
+        .hidden {
+            display: none;
+        }
+        
+        .en-content, .de-content {
+            display: none;
+        }
+        
+        .en-content.active, .de-content.active {
+            display: block;
+        }
+        
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            padding: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .footer p {
+            color: #666;
+            font-size: 0.9rem;
+        }
+        
+        .footer a {
+            color: #2c3e50;
+            text-decoration: none;
+            font-weight: 600;
+        }
+        
+        .footer a:hover {
+            text-decoration: underline;
+        }
+        
+        @media (max-width: 768px) {
+            .content-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .stat-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .language-toggle {
+                top: 10px;
+                right: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Media Influence Research</h1>
+            <p>Comprehensive investigation into foreign disinformation operations targeting German democracy</p>
+            <div class="language-toggle">
+                <button class="language-toggle" onclick="toggleLanguage()">
+                    <span id="lang-text">🇺🇸 English</span>
+                </button>
+            </div>
+        </div>
+        
+        <div class="content-grid">
+            <div class="card">
+                <h3><i>🎯</i> Research Scope</h3>
+                <p>Investigation of foreign media influence operations targeting German democracy through evidence-based research and analysis.</p>
+            </div>
+            
+            <div class="card">
+                <h3><i>📊</i> Key Statistics</h3>
+                <div class="stat-grid">
+                    <div class="stat-item">
+                        <div class="stat-number">30+</div>
+                        <div class="stat-label">Verified Sources</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">100+</div>
+                        <div class="stat-label">Fake Websites</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">50,000+</div>
+                        <div class="stat-label">Bot Accounts</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">287+</div>
+                        <div class="stat-label">German Intelligence Accounts</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card">
+                <h3><i>🎯</i> State Actors</h3>
+                <p>Documented operations by Russia, China, and Iran targeting German democratic institutions and processes.</p>
+            </div>
+            
+            <div class="card">
+                <h3><i>🤖</i> AI Technology</h3>
+                <p>Advanced disinformation techniques including deepfakes, synthetic content, and algorithmic manipulation.</p>
+            </div>
+            
+            <div class="card">
+                <h3><i>🛡️</i> Countermeasures</h3>
+                <p>German government responses, civil society initiatives, and platform accountability efforts.</p>
+            </div>
+        </div>
+        
+        <div class="card">
+            <h3><i>📋</i> Key Findings</h3>
+                <ul class="evidence-list">
+                    <li><strong>Storm-1516 Network:</strong> Russian AI-powered disinformation with 100+ fake websites</li>
+                    <li><strong>Doppelgänger Campaign:</strong> Cross-platform influence operation targeting multiple countries</li>
+                    <li><strong>Chinese Espionage:</strong> University infiltration and technology transfer schemes</li>
+                    <li><strong>Iranian Operations:</strong> State terrorism networks and proxy operations</li>
+                    <li><strong>AI Influencers:</strong> Fake personas like "Larissa Wagner" promoting political agendas</li>
+                    <li><strong>Platform Manipulation:</strong> Algorithmic bias favoring extremist content on TikTok and X</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="card">
+            <h3><i>📅</i> Research Timeline</h3>
+                <div class="stat-grid">
+                    <div class="stat-item">
+                        <div class="stat-number">2024</div>
+                        <div class="stat-label">Initial Investigation</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">2025</div>
+                        <div class="stat-label">AI Deep Research</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">2026</div>
+                        <div class="stat-label">Latest Evidence</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="card">
+            <h3><i>📄</i> Documentation</h3>
+            <div class="en-content">
+                <p><strong>English:</strong> <a href="README.md">Comprehensive research findings</a> with 30+ verified sources</p>
+                <p><strong>Deutsch:</strong> <a href="README.DE.md">Umfassende Forschungsdokumentation</a> mit evidenzbasierten Erkenntnissen</p>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <p><small>Research conducted through January 2026 • Version 5.0 • Evidence-based investigation</small></p>
+            <p><a href="https://github.com/topics/media-influence-operations">View Source Code</a></p>
+        </div>
+    </div>
+    
+    <script>
+        function toggleLanguage() {
+            const enContent = document.querySelector('.en-content');
+            const deContent = document.querySelector('.de-content');
+            const langText = document.getElementById('lang-text');
+            
+            if (enContent.classList.contains('active')) {
+                enContent.classList.remove('active');
+                deContent.classList.add('active');
+                langText.textContent = '🇺🇸 English';
+                document.documentElement.lang = 'en';
+                localStorage.setItem('language', 'en');
+            } else {
+                deContent.classList.remove('active');
+                enContent.classList.add('active');
+                langText.textContent = '🇩🇪 Deutsch';
+                document.documentElement.lang = 'de';
+                localStorage.setItem('language', 'de');
+            }
+        }
+        
+        // Set language on page load
+        const savedLanguage = localStorage.getItem('language');
+        if (savedLanguage === 'de') {
+            document.querySelector('.de-content').classList.add('active');
+            document.querySelector('.en-content').classList.remove('active');
+            document.getElementById('lang-text').textContent = '🇩🇪 Deutsch';
+            document.documentElement.lang = 'de';
+        }
+    </script>
+</body>
+</html>
